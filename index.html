@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f3f1">
+  <meta name="description" content="Аксессуары для Атома. Подберите товары для салона, семьи и поездок по четырём зонам автомобиля.">
+  <title>Аксессуары для Атома</title>
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="Атом, в начало страницы">
+      <img src="assets/emblem.svg" width="40" height="40" alt="">
+      <img class="brand-word" src="assets/wordmark.svg" width="119" height="18" alt="Атом">
+      <span class="brand-label">Аксессуары</span>
+    </a>
+    <nav class="navigation" aria-label="Разделы страницы">
+      <a href="#collection">Витрина</a>
+      <a href="#zones">По зонам</a>
+      <a href="#catalog">Каталог</a>
+    </nav>
+    <a class="button button-outline shop-link" href="https://shop-atom.ru/accessories/">
+      В магазин <svg><use href="#i-out"/></svg>
+    </a>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-heading">
+        <h1 id="heading">Аксессуары для Атома</h1>
+        <p>Подберите аксессуары для салона, семьи и поездок.</p>
+      </div>
+      <div class="hero-stage">
+        <img class="hero-car" src="assets/atom.jpg" width="1440" height="788" fetchpriority="high" alt="Бирюзовый Атом с открытыми распашными дверями, вид сбоку">
+        <div class="hotspots" aria-label="Зоны автомобиля">
+          <a class="hotspot" href="#zones" data-zone="dashboard" style="--x: 41%; --y: 45%; --delay: 280ms">
+            <svg><use href="#i-plus"/></svg><span>Приборная панель</span>
+          </a>
+          <a class="hotspot is-active" href="#zones" data-zone="console" style="--x: 52%; --y: 59%; --delay: 350ms">
+            <svg><use href="#i-plus"/></svg><span>Консоль</span>
+          </a>
+          <a class="hotspot" href="#zones" data-zone="seats" style="--x: 67%; --y: 49%; --delay: 420ms">
+            <svg><use href="#i-plus"/></svg><span>Сиденья</span>
+          </a>
+          <a class="hotspot" href="#zones" data-zone="cargo" style="--x: 85%; --y: 44%; --delay: 490ms">
+            <svg><use href="#i-plus"/></svg><span>Багажник</span>
+          </a>
+        </div>
+        <div class="hero-controls">
+          <a class="button button-glass" href="#catalog">Смотреть каталог <svg><use href="#i-down"/></svg></a>
+          <a class="button button-cyan" href="#zones">Подобрать по зоне <svg><use href="#i-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="collection" aria-labelledby="collection-title">
+      <div class="chapter-heading">
+        <h2 id="collection-title">Для центральной консоли</h2>
+        <p>Три аксессуара для кофе, мелочей и перекуса на стоянке.</p>
+      </div>
+      <div class="featured">
+        <article class="card">
+          <a href="https://shop-atom.ru/accessories/catalog/cup/">
+            <div class="card-photo"><img src="assets/d7c3355a57a8cf88.webp" width="1200" height="900" loading="lazy" alt="Вкладыш с чашкой кофе в подстаканнике"></div>
+            <div class="card-label"><div><h3>Вкладыш в подстаканник</h3><span>1 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="https://shop-atom.ru/accessories/catalog/console/">
+            <div class="card-photo"><img src="assets/bff77c5c6ca6bb0f.webp" width="1200" height="900" loading="lazy" alt="Открытый органайзер с очками и кабелем"></div>
+            <div class="card-label"><div><h3>Органайзер консоли</h3><span>3 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div>
+          </a>
+        </article>
+        <article class="card">
+          <a href="https://shop-atom.ru/accessories/catalog/tray/">
+            <div class="card-photo"><img src="assets/f4cfd0707a2a7d43.webp" width="1200" height="900" loading="lazy" alt="Поднос для перекуса над центральной консолью"></div>
+            <div class="card-label"><div><h3>Складной поднос</h3><span>3 290 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="zones" aria-labelledby="zones-title">
+      <div class="chapter-heading">
+        <h2 id="zones-title">Подбор по зонам</h2>
+        <p>Выберите часть автомобиля и посмотрите, какой аксессуар туда подойдёт.</p>
+      </div>
+      <div class="zone-layout">
+        <div class="zone-photo">
+          <img id="zone-image" src="assets/f4cfd0707a2a7d43.webp" width="1200" height="900" loading="lazy" alt="Складной поднос в салоне Атома">
+          <span id="zone-badge">Центральная консоль</span>
+        </div>
+        <div class="zone-copy" id="zone-detail">
+          <div class="zone-options" role="group" aria-label="Выберите зону автомобиля" hidden>
+            <button type="button" aria-pressed="false" aria-controls="zone-detail" data-zone="dashboard">Приборная панель</button>
+            <button type="button" aria-pressed="true" aria-controls="zone-detail" data-zone="console">Консоль</button>
+            <button type="button" aria-pressed="false" aria-controls="zone-detail" data-zone="seats">Сиденья</button>
+            <button type="button" aria-pressed="false" aria-controls="zone-detail" data-zone="cargo">Багажник</button>
+          </div>
+          <div class="zone-story" aria-live="polite" aria-atomic="true">
+            <h3 id="zone-title">Всё на своём месте</h3>
+            <p id="zone-description">Органайзер держит очки и ключи под рукой. Складной поднос даёт место для перекуса на стоянке.</p>
+            <a class="button button-dark" id="zone-link" href="https://shop-atom.ru/accessories/catalog/console/">
+              <span>Смотреть органайзер</span> <svg><use href="#i-out"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="catalog" aria-labelledby="catalog-title">
+      <div class="chapter-heading">
+        <h2 id="catalog-title">Каталог аксессуаров</h2>
+        <p>Цены указаны для демонстрации. Актуальные условия смотрите на странице товара.</p>
+      </div>
+      <div class="catalog-controls" hidden>
+        <div class="filters" role="group" aria-label="Категории товаров">
+          <button type="button" aria-pressed="true" data-filter="all">Все</button>
+          <button type="button" aria-pressed="false" data-filter="interior">Для салона</button>
+          <button type="button" aria-pressed="false" data-filter="family">Для семьи</button>
+          <button type="button" aria-pressed="false" data-filter="electronics">Электроника</button>
+          <button type="button" aria-pressed="false" data-filter="cargo">Для багажника</button>
+        </div>
+        <p class="catalog-count" aria-live="polite">10 товаров</p>
+      </div>
+      <div class="products">
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/cup/"><div class="card-photo"><img src="assets/d7c3355a57a8cf88.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Вкладыш в подстаканник</h3><span>1 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="family"><a href="https://shop-atom.ru/accessories/catalog/seat/"><div class="card-photo"><img src="assets/361b211c04d4b007.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Детский органайзер</h3><span>5 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="electronics"><a href="https://shop-atom.ru/accessories/catalog/dashboard-modules/"><div class="card-photo"><img src="assets/d2caeb9baa516037.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Док и медиаконтроллер</h3><span>7 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="cargo"><a href="https://shop-atom.ru/accessories/catalog/cargo-modules/"><div class="card-photo"><img src="assets/d9fd12089b3b5597.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Набор для багажника</h3><span>3 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/console/"><div class="card-photo"><img src="assets/bff77c5c6ca6bb0f.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Органайзер консоли</h3><span>3 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="family"><a href="https://shop-atom.ru/accessories/catalog/tablet/"><div class="card-photo"><img src="assets/c9b71fb0441870bb.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Держатель планшета</h3><span>4 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="electronics"><a href="https://shop-atom.ru/accessories/catalog/avatar/"><div class="card-photo"><img src="assets/20b010e20bc12381.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Цифровой аватар</h3><span>8 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/mats/"><div class="card-photo"><img src="assets/85626965e306e7b2.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Всесезонные коврики</h3><span>5 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/visor/"><div class="card-photo"><img src="assets/8c040d9251cb3ead.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Держатель карт и очков</h3><span>1 790 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/tray/"><div class="card-photo"><img src="assets/f4cfd0707a2a7d43.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Складной поднос</h3><span>3 290 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+      </div>
+    </section>
+
+    <section class="chapter" id="lab" aria-labelledby="lab-title">
+      <div class="chapter-heading">
+        <h2 id="lab-title">Идеи для Атома</h2>
+        <p>Модели сообщества и разработки, которые можно рассмотреть поближе.</p>
+      </div>
+      <div class="stories">
+        <article class="story">
+          <img src="assets/maker.webp" width="1200" height="900" loading="lazy" alt="Кольцо для подстаканника на рабочем столе 3D-принтера">
+          <div><h3>Сделайте сами</h3><p>Откройте модели в 3D и скачайте файлы STL.</p>
+          <a class="button button-white" href="https://shop-atom.ru/accessories/community/">Модели сообщества <svg><use href="#i-out"/></svg></a></div>
+        </article>
+        <article class="story">
+          <img src="assets/wiper.webp" width="1200" height="900" loading="lazy" alt="Дворник подносит карту к парковочному терминалу">
+          <div><h3>Дворник для парковочного терминала</h3><p>Выдвижной рычаг подносит карту к считывателю.</p>
+          <a class="button button-white" href="https://shop-atom.ru/accessories/#workshop">Посмотреть концепт <svg><use href="#i-out"/></svg></a></div>
+        </article>
+      </div>
+      <a class="text-link" href="https://shop-atom.ru/accessories/#ideas">Все 50 концептов <svg><use href="#i-out"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-top">
+      <a class="brand" href="#top" aria-label="Атом, в начало страницы">
+        <img src="assets/emblem.svg" width="40" height="40" alt="">
+        <img src="assets/wordmark.svg" width="119" height="18" alt="Атом">
+      </a>
+      <div class="footer-links">
+        <a href="mailto:support@atom.auto">Поддержка</a>
+        <a class="button button-cyan" href="https://shop-atom.ru/accessories/">В магазин <svg><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+    <p>Демонстрационная витрина. Покупки оформляются на shop-atom.ru.</p>
+  </footer>
+</body>
+</html>
