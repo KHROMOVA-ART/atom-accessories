@@ -20,11 +20,13 @@
   </svg>
   <a class="skip" href="#main">К содержанию</a>
   <header class="header wrap">
-    <a class="brand" href="#top" aria-label="Атом, в начало страницы">
-      <img src="assets/emblem.svg" width="40" height="40" alt="">
-      <img class="brand-word" src="assets/wordmark.svg" width="119" height="18" alt="Атом">
-      <span class="brand-label">Аксессуары</span>
+    <a class="brand-overlay" href="#top" aria-label="Атом, в начало страницы">
+      <img src="assets/wordmark.svg" width="119" height="18" alt="">
     </a>
+    <img class="brand-emblem" src="assets/emblem.svg" width="40" height="40" alt="">
+    <div class="brand-slot">
+      <span class="brand-label">Аксессуары</span>
+    </div>
     <nav class="navigation" aria-label="Разделы страницы">
       <a href="#collection">Витрина</a>
       <a href="#zones">По зонам</a>
@@ -43,23 +45,43 @@
       </div>
       <div class="hero-stage">
         <img class="hero-car" src="assets/atom.jpg" width="1440" height="788" fetchpriority="high" alt="Бирюзовый Атом с открытыми распашными дверями, вид сбоку">
+        <div class="hero-scan" aria-hidden="true"></div>
+        <div class="zone-beacon" aria-hidden="true" hidden></div>
         <div class="hotspots" aria-label="Зоны автомобиля">
           <a class="hotspot" href="#zones" data-zone="dashboard" style="--x: 41%; --y: 45%; --delay: 280ms">
-            <svg><use href="#i-plus"/></svg><span>Приборная панель</span>
+            <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Приборная панель</span>
           </a>
           <a class="hotspot is-active" href="#zones" data-zone="console" style="--x: 52%; --y: 59%; --delay: 350ms">
-            <svg><use href="#i-plus"/></svg><span>Консоль</span>
+            <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Консоль</span>
           </a>
           <a class="hotspot" href="#zones" data-zone="seats" style="--x: 67%; --y: 49%; --delay: 420ms">
-            <svg><use href="#i-plus"/></svg><span>Сиденья</span>
+            <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Сиденья</span>
           </a>
           <a class="hotspot" href="#zones" data-zone="cargo" style="--x: 85%; --y: 44%; --delay: 490ms">
-            <svg><use href="#i-plus"/></svg><span>Багажник</span>
+            <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Багажник</span>
           </a>
         </div>
         <div class="hero-controls">
           <a class="button button-glass" href="#catalog">Смотреть каталог <svg><use href="#i-down"/></svg></a>
           <a class="button button-cyan" href="#zones">Подобрать по зоне <svg><use href="#i-right"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-deck" id="quick-pick" hidden>
+        <div class="deck-settings">
+          <div class="deck-switch" role="group" aria-label="Способ подбора">
+            <button type="button" aria-pressed="true" data-mode="zone">По зоне</button>
+            <button type="button" aria-pressed="false" data-mode="trip">По сценарию</button>
+          </div>
+          <p class="deck-hint">Нажмите на метку на автомобиле.</p>
+          <div class="trip-options" role="group" aria-label="Сценарий поездки" hidden>
+            <button type="button" aria-pressed="true" data-trip="daily">На каждый день</button>
+            <button type="button" aria-pressed="false" data-trip="family">С детьми</button>
+            <button type="button" aria-pressed="false" data-trip="travel">В поездку</button>
+          </div>
+        </div>
+        <div class="deck-result">
+          <h2 class="deck-title" id="deck-title" aria-live="polite">Центральная консоль</h2>
+          <ul class="deck-products" aria-labelledby="deck-title"></ul>
         </div>
       </div>
     </section>
