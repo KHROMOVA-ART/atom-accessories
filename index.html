@@ -77,10 +77,8 @@
             <button type="button" aria-pressed="false" data-trip="travel">В поездку</button>
           </div>
         </div>
-        <div class="deck-result">
-          <h2 class="deck-title" id="deck-title" aria-live="polite">Центральная консоль</h2>
-          <ul class="deck-products" aria-labelledby="deck-title"></ul>
-        </div>
+        <p class="deck-status" id="deck-title" role="status"></p>
+        <ul class="deck-products" aria-label="Подобранные аксессуары"></ul>
       </div>
     </section>
 
@@ -169,9 +167,18 @@
     </section>
 
     <section class="chapter" id="lab" aria-labelledby="lab-title">
-      <div class="chapter-heading">
+      <div class="chapter-heading" id="visualizations">
         <h2 id="lab-title">Идеи для Атома</h2>
-        <p>Модели сообщества и разработки, которые можно рассмотреть поближе.</p>
+        <p>Визуализации аксессуаров и модели сообщества.</p>
+      </div>
+      <div class="concepts" role="group" aria-label="Визуализации аксессуаров">
+        <img class="concept-interior" src="assets/concepts/interior.jpg" width="1500" height="1325" loading="lazy" decoding="async" alt="Салон Атома с видом на приборную панель и центральную консоль">
+        <img src="assets/concepts/phone-dock.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Вставка для телефона в центральной консоли с телефоном и без него">
+        <img src="assets/concepts/magnetic-mount.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Вариант магнитного держателя для телефона в центральной консоли">
+        <img src="assets/concepts/steering-toy.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Игрушечный руль Атома крупным планом и в руках ребёнка">
+        <img src="assets/concepts/cup-insert.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Светлый вкладыш отдельно и в подстаканнике автомобиля">
+        <img src="assets/concepts/seat-hooks.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Крючки на спинке сиденья, на одном из них висит сумка">
+        <img src="assets/concepts/tablet-holder.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Крепление на спинке сиденья с планшетом и без него">
       </div>
       <div class="stories">
         <article class="story">

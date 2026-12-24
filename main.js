@@ -53,7 +53,7 @@ const modeButtons = deck.querySelectorAll("[data-mode]");
 const tripButtons = deck.querySelectorAll("[data-trip]");
 const tripOptions = deck.querySelector(".trip-options");
 const deckHint = deck.querySelector(".deck-hint");
-const deckTitle = deck.querySelector("#deck-title");
+const deckStatus = deck.querySelector("#deck-title");
 const deckProducts = deck.querySelector(".deck-products");
 const beacon = document.querySelector(".zone-beacon");
 const motionEase = "cubic-bezier(.16, 1, .3, 1)";
@@ -135,8 +135,8 @@ function makePreview(product) {
   link.href = product.href;
   photo.src = product.image;
   photo.alt = "";
-  photo.width = 52;
-  photo.height = 46;
+  photo.width = 1200;
+  photo.height = 900;
   name.textContent = product.name;
   price.textContent = product.price;
   copy.append(name, price);
@@ -169,7 +169,7 @@ function renderDeck(animate = false) {
   const focused = Array.from(heroPins).find(pin => pin.dataset.zone === selection.zones[0]);
   beacon.style.left = focused.style.getPropertyValue("--x");
   beacon.style.top = focused.style.getPropertyValue("--y");
-  deckTitle.textContent = selection.label;
+  deckStatus.textContent = `Подбор аксессуаров: ${selection.label}`;
   deckProducts.replaceChildren(...selection.products.map(slug => makePreview(productInfo.get(slug))));
 
   deckMotion.forEach(animation => animation.cancel());
