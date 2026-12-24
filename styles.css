@@ -570,6 +570,7 @@ section[id] { scroll-margin-block-start: 85px; }
   .arrow svg { width: 13px; height: 13px; }
   .kit-base { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 12px; }
   .kit-base-photo, .kit-base-photo[data-crop] { align-self: stretch; position: relative; aspect-ratio: auto; }
+  .kit-base-photo[data-crop="right-tablet"] { align-self: center; aspect-ratio: 1; }
   .kit-base-photo img { position: absolute; inset: 0; height: 100%; }
   .kit-base-copy { padding: 4px 0; }
   .kit-base h2 { font-size: clamp(1.35rem, 5.3vw, 1.8rem); }
@@ -602,3 +603,4 @@ section[id] { scroll-margin-block-start: 85px; }
 [data-crop="left"] > img { inset-inline: 0 auto; object-position: left center; transform-origin: left center; }
 [data-crop^="right"] > img { inset-inline: auto 0; object-position: right center; transform-origin: right center; }
 [data-crop="right-steering"] > img { width: 218%; }
+[data-crop="right-tablet"] > img { object-position: right 90%; transform-origin: right bottom; }
