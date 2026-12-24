@@ -17,6 +17,7 @@
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   </svg>
   <a class="skip" href="#main">К содержанию</a>
   <header class="header wrap">
@@ -185,6 +186,59 @@
       </div>
     </section>
   </main>
+
+  <main class="kit wrap" id="kit" aria-labelledby="kit-title" hidden>
+    <div class="kit-header">
+      <a class="button kit-back" href="./#catalog"><svg aria-hidden="true"><use href="#i-right"/></svg> К каталогу</a>
+      <h1 id="kit-title">Дополните комплект</h1>
+      <p>Подобрали аксессуары, которые пригодятся вместе с вашим выбором.</p>
+    </div>
+    <div class="kit-layout">
+      <div class="kit-selection">
+        <section class="kit-base" aria-labelledby="kit-base-title">
+          <div class="kit-base-photo"><img id="kit-base-image" width="1200" height="900" alt=""></div>
+          <div class="kit-base-copy">
+            <p class="kit-base-label"><svg aria-hidden="true"><use href="#i-check"/></svg> Вы выбрали</p>
+            <h2 id="kit-base-title"></h2>
+            <p class="kit-base-price" id="kit-base-price"></p>
+            <a class="button button-white" id="kit-skip">Продолжить без дополнений <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+        </section>
+        <section class="kit-addons" aria-labelledby="kit-addons-title">
+          <h2 id="kit-addons-title">Что можно добавить</h2>
+          <ul class="kit-offers" id="kit-offers"></ul>
+        </section>
+      </div>
+      <section class="kit-summary" aria-labelledby="kit-summary-title">
+        <h2 id="kit-summary-title">Ваш комплект</h2>
+        <ul class="kit-items" id="kit-items"></ul>
+        <p class="kit-total" aria-live="polite" aria-atomic="true">Итого <strong id="kit-total"></strong></p>
+        <button class="button button-cyan" id="kit-share" type="button">Скопировать ссылку</button>
+        <input class="kit-share-field" id="kit-share-field" type="url" aria-label="Ссылка на комплект" readonly hidden>
+        <p class="kit-note" id="kit-share-status" role="status"></p>
+        <p class="kit-note">Цены для демонстрации. Нажмите на название, чтобы открыть страницу товара.</p>
+      </section>
+    </div>
+  </main>
+
+  <template id="kit-offer-template">
+    <li class="kit-offer">
+      <img width="1200" height="900" alt="" loading="lazy">
+      <div class="kit-offer-copy">
+        <h3></h3>
+        <p class="kit-reason"></p>
+        <div class="kit-offer-actions">
+          <span class="kit-price"></span>
+          <label class="kit-toggle">
+            <input type="checkbox">
+            <span class="kit-toggle-ui">
+              <svg aria-hidden="true"><use href="#i-plus"/></svg><span>Добавить</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </li>
+  </template>
 
   <footer class="footer wrap" id="company" aria-label="Информация об Атоме">
     <div class="footer-masthead">

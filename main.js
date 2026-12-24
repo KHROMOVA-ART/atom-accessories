@@ -71,10 +71,13 @@ const trips = {
   travel: { label: "В поездку", zones: ["cargo", "dashboard"], products: ["cargo-modules", "dashboard-modules", "mats"] },
 };
 
+function productSlug(href) {
+  return new URL(href).pathname.split("/").filter(Boolean).at(-1);
+}
+
 const productInfo = new Map(Array.from(catalogCards, card => {
   const link = card.querySelector("a");
-  const slug = new URL(link.href).pathname.split("/").filter(Boolean).at(-1);
-  return [slug, {
+  return [productSlug(link.href), {
     href: link.href,
     image: card.querySelector("img").getAttribute("src"),
     name: card.querySelector("h3").textContent,
@@ -241,3 +244,149 @@ for (const filter of filters) {
   });
 }
 document.querySelector(".catalog-controls").hidden = false;
+
+const kitRecommendations = {
+  cup: ["console", "tray", "mats"],
+  seat: ["tablet", "tray", "mats"],
+  "dashboard-modules": ["avatar", "visor", "console"],
+  "cargo-modules": ["mats", "console", "tray"],
+  console: ["cup", "tray", "visor"],
+  tablet: ["seat", "tray", "mats"],
+  avatar: ["dashboard-modules", "visor", "cup"],
+  mats: ["cargo-modules", "seat", "cup"],
+  visor: ["console", "cup", "dashboard-modules"],
+  tray: ["cup", "console", "mats"],
+};
+
+const kitReasons = {
+  cup: "Чтобы стакан или бутылка держались в подстаканнике.",
+  seat: "Чтобы игрушки и салфетки были рядом на заднем ряду.",
+  "dashboard-modules": "Чтобы телефон был под рукой за рулём.",
+  "cargo-modules": "Чтобы сумки и коробки оставались на месте в багажнике.",
+  console: "Место для ключей, кабеля и других мелочей.",
+  tablet: "Чтобы пассажиры могли смотреть видео, не держа экран в руках.",
+  avatar: "Чтобы добавить свой аватар на экран Атома.",
+  mats: "Чтобы вода и грязь с обуви не попадали на пол.",
+  visor: "Чтобы очки и парковочная карта всегда были под рукой.",
+  tray: "Поверхность для перекуса на стоянке.",
+};
+
+function installKitLinks() {
+  for (const card of document.querySelectorAll(".featured .card, .products .card")) {
+    const slug = productSlug(card.firstElementChild.href);
+    if (!Object.hasOwn(kitRecommendations, slug)) continue;
+    const link = document.createElement("a");
+    link.className = "card-kit";
+    link.href = `?kit=${encodeURIComponent(slug)}`;
+    link.setAttribute("aria-label", `Дополнить комплект: ${productInfo.get(slug).name}`);
+    link.innerHTML = 'Дополнить комплект <svg aria-hidden="true"><use href="#i-plus"/></svg>';
+    card.classList.add("has-kit");
+    card.append(link);
+  }
+}
+
+function showKit(slug, url) {
+  const kit = document.getElementById("kit");
+  const base = productInfo.get(slug);
+  const recommendations = kitRecommendations[slug].filter(id => productInfo.has(id));
+  const selected = new Set(url.searchParams.getAll("add").filter(id => recommendations.includes(id)));
+  const offerList = document.getElementById("kit-offers");
+  const template = document.getElementById("kit-offer-template");
+  const summaryList = document.getElementById("kit-items");
+  const total = document.getElementById("kit-total");
+  const share = document.getElementById("kit-share");
+  const shareField = document.getElementById("kit-share-field");
+  const status = document.getElementById("kit-share-status");
+  const numberFormat = new Intl.NumberFormat("ru-RU");
+
+  document.getElementById("kit-base-image").src = base.image;
+  document.getElementById("kit-base-title").textContent = base.name;
+  document.getElementById("kit-base-price").textContent = base.price;
+  document.getElementById("kit-skip").href = base.href;
+
+  function renderSummary() {
+    const products = [base, ...recommendations.filter(id => selected.has(id)).map(id => productInfo.get(id))];
+    summaryList.replaceChildren(...products.map(product => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = product.href;
+      link.textContent = product.name;
+      const price = document.createElement("span");
+      price.textContent = product.price;
+      item.append(link, price);
+      return item;
+    }));
+    const sum = products.reduce((amount, product) => amount + Number(product.price.replace(/\D/g, "")), 0);
+    total.textContent = `${numberFormat.format(sum)} ₽`;
+  }
+
+  function kitUrl() {
+    const link = new URL(location.pathname, location.origin);
+    link.searchParams.set("kit", slug);
+    for (const id of recommendations) {
+      if (selected.has(id)) link.searchParams.append("add", id);
+    }
+    return link;
+  }
+
+  for (const id of recommendations) {
+    const product = productInfo.get(id);
+    const offer = template.content.cloneNode(true);
+    const title = offer.querySelector("h3");
+    const checkbox = offer.querySelector("input");
+    const buttonText = offer.querySelector(".kit-toggle-ui span");
+    const icon = offer.querySelector("use");
+    title.textContent = product.name;
+    title.id = `kit-offer-${id}`;
+    checkbox.setAttribute("aria-labelledby", title.id);
+    offer.querySelector("img").src = product.image;
+    offer.querySelector(".kit-reason").textContent = kitReasons[id];
+    offer.querySelector(".kit-price").textContent = product.price;
+    checkbox.checked = selected.has(id);
+
+    function updateToggle() {
+      buttonText.textContent = checkbox.checked ? "Добавлено" : "Добавить";
+      icon.setAttribute("href", checkbox.checked ? "#i-check" : "#i-plus");
+    }
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selected.add(id);
+      else selected.delete(id);
+      updateToggle();
+      renderSummary();
+      history.replaceState(null, "", kitUrl());
+      shareField.hidden = true;
+      status.textContent = "";
+    });
+    updateToggle();
+    offerList.append(offer);
+  }
+
+  share.addEventListener("click", async () => {
+    const link = kitUrl().href;
+    try {
+      await navigator.clipboard.writeText(link);
+      status.textContent = "Ссылка скопирована.";
+      shareField.hidden = true;
+    } catch {
+      shareField.value = link;
+      shareField.hidden = false;
+      shareField.select();
+      status.textContent = "Скопируйте ссылку из поля выше.";
+    }
+  });
+
+  renderSummary();
+  document.title = `Дополните комплект · ${base.name} · Атом`;
+  document.querySelector(".skip").href = "#kit";
+  for (const link of document.querySelectorAll('.navigation a, .footer a[href="#catalog"]')) {
+    link.href = `./${link.hash}`;
+  }
+  document.getElementById("main").hidden = true;
+  kit.hidden = false;
+}
+
+const pageUrl = new URL(location.href);
+const kitProduct = pageUrl.searchParams.get("kit");
+if (productInfo.has(kitProduct) && Object.hasOwn(kitRecommendations, kitProduct)) showKit(kitProduct, pageUrl);
+else installKitLinks();
