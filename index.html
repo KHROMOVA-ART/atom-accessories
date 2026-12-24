@@ -8,8 +8,8 @@
   <title>Аксессуары для Атома</title>
   <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
   <link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=visualizations">
-  <script src="main.js?v=visualizations" defer></script>
+  <link rel="stylesheet" href="styles.css?v=product-renders">
+  <script src="main.js?v=product-renders" defer></script>
 </head>
 <body id="top">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -90,7 +90,7 @@
       <div class="featured">
         <article class="card">
           <a href="https://shop-atom.ru/accessories/catalog/cup/">
-            <div class="card-photo"><img src="assets/d7c3355a57a8cf88.webp" width="1200" height="900" loading="lazy" alt="Вкладыш с чашкой кофе в подстаканнике"></div>
+            <div class="card-photo" data-crop="right"><img src="assets/concepts/cup-insert.jpg" width="1500" height="750" loading="lazy" alt="Вкладыш в подстаканнике Атома"></div>
             <div class="card-label"><div><h3>Вкладыш в подстаканник</h3><span>1 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div>
           </a>
         </article>
@@ -116,7 +116,7 @@
       </div>
       <div class="zone-layout">
         <div class="zone-photo">
-          <img id="zone-image" src="assets/f4cfd0707a2a7d43.webp" width="1200" height="900" loading="lazy" alt="Складной поднос в салоне Атома">
+          <img id="zone-image" src="assets/concepts/interior.jpg" width="1500" height="1325" loading="lazy" alt="Центральная консоль Атома с вкладышем в подстаканнике">
           <span id="zone-badge">Центральная консоль</span>
         </div>
         <div class="zone-copy" id="zone-detail">
@@ -150,15 +150,33 @@
           <button type="button" aria-pressed="false" data-filter="electronics">Электроника</button>
           <button type="button" aria-pressed="false" data-filter="cargo">Для багажника</button>
         </div>
-        <p class="catalog-count" aria-live="polite">10 товаров</p>
+        <p class="catalog-count" aria-live="polite"></p>
       </div>
       <div class="products">
-        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/cup/"><div class="card-photo"><img src="assets/d7c3355a57a8cf88.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Вкладыш в подстаканник</h3><span>1 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/cup/"><div class="card-photo" data-crop="right"><img src="assets/concepts/cup-insert.jpg" loading="lazy" width="1500" height="750" alt=""></div><div class="card-label"><div><h3>Вкладыш в подстаканник</h3><span>1 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
         <article class="card" data-category="family"><a href="https://shop-atom.ru/accessories/catalog/seat/"><div class="card-photo"><img src="assets/361b211c04d4b007.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Детский органайзер</h3><span>5 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
-        <article class="card" data-category="electronics"><a href="https://shop-atom.ru/accessories/catalog/dashboard-modules/"><div class="card-photo"><img src="assets/d2caeb9baa516037.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Док и медиаконтроллер</h3><span>7 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="electronics"><a href="https://shop-atom.ru/accessories/catalog/dashboard-modules/"><div class="card-photo" data-crop="left"><img src="assets/concepts/phone-dock.jpg" loading="lazy" width="1500" height="750" alt=""></div><div class="card-label"><div><h3>Док и медиаконтроллер</h3><span>7 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="electronics" data-product="charging-station" data-description="Магнитный зарядный модуль размещается в нише центральной консоли и удерживает телефон на зарядной площадке.">
+          <a href="?product=charging-station">
+            <div class="card-photo" data-crop="left"><img src="assets/concepts/magnetic-mount.jpg" loading="lazy" width="1500" height="750" alt=""></div>
+            <div class="card-label"><div><h3>Зарядная станция</h3><span>Цена уточняется</span></div><i class="arrow"><svg aria-hidden="true"><use href="#i-right"/></svg></i></div>
+          </a>
+        </article>
         <article class="card" data-category="cargo"><a href="https://shop-atom.ru/accessories/catalog/cargo-modules/"><div class="card-photo"><img src="assets/d9fd12089b3b5597.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Набор для багажника</h3><span>3 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
         <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/console/"><div class="card-photo"><img src="assets/bff77c5c6ca6bb0f.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Органайзер консоли</h3><span>3 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
-        <article class="card" data-category="family"><a href="https://shop-atom.ru/accessories/catalog/tablet/"><div class="card-photo"><img src="assets/c9b71fb0441870bb.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Держатель планшета</h3><span>4 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="family"><a href="https://shop-atom.ru/accessories/catalog/tablet/"><div class="card-photo" data-crop="right"><img src="assets/concepts/tablet-holder.jpg" loading="lazy" width="1500" height="750" alt=""></div><div class="card-label"><div><h3>Держатель планшета</h3><span>4 490 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
+        <article class="card" data-category="family" data-product="steering-toy" data-description="Игровой руль для ребёнка на заднем ряду с кнопками и приборной панелью в стиле Атома.">
+          <a href="?product=steering-toy">
+            <div class="card-photo" data-crop="right-steering"><img src="assets/concepts/steering-toy.jpg" loading="lazy" width="1500" height="750" alt=""></div>
+            <div class="card-label"><div><h3>Детский руль</h3><span>Цена уточняется</span></div><i class="arrow"><svg aria-hidden="true"><use href="#i-right"/></svg></i></div>
+          </a>
+        </article>
+        <article class="card" data-category="interior" data-product="bag-holder" data-description="Пара крючков крепится к спинке переднего сиденья, чтобы сумку можно было подвесить и освободить место на полу.">
+          <a href="?product=bag-holder">
+            <div class="card-photo"><img src="assets/concepts/seat-hooks.jpg" loading="lazy" width="1500" height="750" alt=""></div>
+            <div class="card-label"><div><h3>Держатель для сумок</h3><span>Цена уточняется</span></div><i class="arrow"><svg aria-hidden="true"><use href="#i-right"/></svg></i></div>
+          </a>
+        </article>
         <article class="card" data-category="electronics"><a href="https://shop-atom.ru/accessories/catalog/avatar/"><div class="card-photo"><img src="assets/20b010e20bc12381.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Цифровой аватар</h3><span>8 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
         <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/mats/"><div class="card-photo"><img src="assets/85626965e306e7b2.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Всесезонные коврики</h3><span>5 990 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
         <article class="card" data-category="interior"><a href="https://shop-atom.ru/accessories/catalog/visor/"><div class="card-photo"><img src="assets/8c040d9251cb3ead.webp" loading="lazy" width="1200" height="900" alt=""></div><div class="card-label"><div><h3>Держатель карт и очков</h3><span>1 790 ₽</span></div><i class="arrow"><svg><use href="#i-out"/></svg></i></div></a></article>
@@ -167,18 +185,9 @@
     </section>
 
     <section class="chapter" id="lab" aria-labelledby="lab-title">
-      <div class="chapter-heading" id="visualizations">
+      <div class="chapter-heading">
         <h2 id="lab-title">Идеи для Атома</h2>
-        <p>Визуализации аксессуаров и модели сообщества.</p>
-      </div>
-      <div class="concepts" role="group" aria-label="Визуализации аксессуаров">
-        <img class="concept-interior" src="assets/concepts/interior.jpg" width="1500" height="1325" loading="lazy" decoding="async" alt="Салон Атома с видом на приборную панель и центральную консоль">
-        <img src="assets/concepts/phone-dock.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Вставка для телефона в центральной консоли с телефоном и без него">
-        <img src="assets/concepts/magnetic-mount.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Вариант магнитного держателя для телефона в центральной консоли">
-        <img src="assets/concepts/steering-toy.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Игрушечный руль Атома крупным планом и в руках ребёнка">
-        <img src="assets/concepts/cup-insert.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Светлый вкладыш отдельно и в подстаканнике автомобиля">
-        <img src="assets/concepts/seat-hooks.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Крючки на спинке сиденья, на одном из них висит сумка">
-        <img src="assets/concepts/tablet-holder.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Крепление на спинке сиденья с планшетом и без него">
+        <p>Модели сообщества и разработки, которые можно рассмотреть поближе.</p>
       </div>
       <div class="stories">
         <article class="story">
@@ -192,6 +201,18 @@
         </article>
       </div>
     </section>
+  </main>
+
+  <main class="product-page wrap" id="product-page" aria-labelledby="product-title" hidden>
+    <a class="button kit-back" href="./#catalog"><svg aria-hidden="true"><use href="#i-right"/></svg> К каталогу</a>
+    <div class="product-detail">
+      <div class="product-photo"><img id="product-image" width="1500" height="750" alt=""></div>
+      <div>
+        <h1 id="product-title"></h1>
+        <p id="product-description"></p>
+        <p class="product-price" id="product-price"></p>
+      </div>
+    </div>
   </main>
 
   <main class="kit wrap" id="kit" aria-labelledby="kit-title" hidden>
@@ -230,7 +251,7 @@
 
   <template id="kit-offer-template">
     <li class="kit-offer">
-      <img width="1200" height="900" alt="" loading="lazy">
+      <div class="kit-offer-photo"><img width="1200" height="900" alt="" loading="lazy"></div>
       <div class="kit-offer-copy">
         <h3></h3>
         <p class="kit-reason"></p>

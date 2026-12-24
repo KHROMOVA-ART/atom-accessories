@@ -3,8 +3,9 @@ const zones = {
     label: "Приборная панель",
     title: "Управление под рукой",
     description: "Магнитный держатель фиксирует смартфон, а физическая шайба управляет медиа.",
-    image: "d2caeb9baa516037.webp",
-    alt: "Док для смартфона и круглый медиаконтроллер в салоне",
+    image: "concepts/phone-dock.jpg",
+    crop: "left",
+    alt: "Док в центральной консоли",
     product: "dashboard-modules",
     action: "Смотреть док и медиаконтроллер",
   },
@@ -12,8 +13,8 @@ const zones = {
     label: "Центральная консоль",
     title: "Всё на своём месте",
     description: "Органайзер держит очки и ключи под рукой. Складной поднос даёт место для перекуса на стоянке.",
-    image: "f4cfd0707a2a7d43.webp",
-    alt: "Складной поднос в салоне Атома",
+    image: "concepts/interior.jpg",
+    alt: "Центральная консоль Атома с вкладышем в подстаканнике",
     product: "console",
     action: "Смотреть органайзер",
   },
@@ -59,15 +60,15 @@ const beacon = document.querySelector(".zone-beacon");
 const motionEase = "cubic-bezier(.16, 1, .3, 1)";
 
 const offers = {
-  dashboard: ["dashboard-modules", "avatar"],
+  dashboard: ["dashboard-modules", "avatar", "charging-station"],
   console: ["console", "cup", "tray"],
-  seats: ["seat", "tablet"],
+  seats: ["seat", "tablet", "bag-holder"],
   cargo: ["cargo-modules"],
 };
 
 const trips = {
   daily: { label: "На каждый день", zones: ["console", "dashboard"], products: ["cup", "dashboard-modules", "console"] },
-  family: { label: "С детьми", zones: ["seats", "console"], products: ["seat", "tablet", "tray"] },
+  family: { label: "С детьми", zones: ["seats", "console"], products: ["seat", "tablet", "steering-toy"] },
   travel: { label: "В поездку", zones: ["cargo", "dashboard"], products: ["cargo-modules", "dashboard-modules", "mats"] },
 };
 
@@ -77,11 +78,16 @@ function productSlug(href) {
 
 const productInfo = new Map(Array.from(catalogCards, card => {
   const link = card.querySelector("a");
-  return [productSlug(link.href), {
+  const photo = card.querySelector("img");
+  return [card.dataset.product || productSlug(link.href), {
     href: link.href,
-    image: card.querySelector("img").getAttribute("src"),
+    image: photo.getAttribute("src"),
+    imageWidth: Number(photo.getAttribute("width")),
+    imageHeight: Number(photo.getAttribute("height")),
+    crop: photo.parentElement.dataset.crop,
     name: card.querySelector("h3").textContent,
     price: card.querySelector(".card-label span").textContent,
+    description: card.dataset.description,
   }];
 }));
 
@@ -90,6 +96,11 @@ let activeTrip = "daily";
 let mode = "zone";
 let previousMotion = [];
 let deckMotion = [];
+
+function setPhotoCrop(container, crop) {
+  if (crop) container.dataset.crop = crop;
+  else delete container.dataset.crop;
+}
 
 function selectZone(key, animate) {
   if (key === activeZone || !Object.hasOwn(zones, key)) return;
@@ -103,6 +114,7 @@ function selectZone(key, animate) {
   zoneDescription.textContent = zone.description;
   zoneImage.src = `assets/${zone.image}`;
   zoneImage.alt = zone.alt;
+  setPhotoCrop(zoneImage.parentElement, zone.crop);
   zoneLink.href = `https://shop-atom.ru/accessories/catalog/${zone.product}/`;
   zoneLinkLabel.textContent = zone.action;
 
@@ -127,20 +139,24 @@ function selectZone(key, animate) {
 function makePreview(product) {
   const item = document.createElement("li");
   const link = document.createElement("a");
+  const thumb = document.createElement("span");
   const photo = document.createElement("img");
   const copy = document.createElement("span");
   const name = document.createElement("strong");
   const price = document.createElement("small");
 
   link.href = product.href;
+  thumb.className = "deck-thumb";
+  setPhotoCrop(thumb, product.crop);
   photo.src = product.image;
   photo.alt = "";
-  photo.width = 1200;
-  photo.height = 900;
+  photo.width = product.imageWidth;
+  photo.height = product.imageHeight;
   name.textContent = product.name;
   price.textContent = product.price;
   copy.append(name, price);
-  link.append(photo, copy);
+  thumb.append(photo);
+  link.append(thumb, copy);
   item.append(link);
   return item;
 }
@@ -171,6 +187,7 @@ function renderDeck(animate = false) {
   beacon.style.top = focused.style.getPropertyValue("--y");
   deckStatus.textContent = `Подбор аксессуаров: ${selection.label}`;
   deckProducts.replaceChildren(...selection.products.map(slug => makePreview(productInfo.get(slug))));
+  deckProducts.scrollLeft = 0;
 
   deckMotion.forEach(animation => animation.cancel());
   deckMotion = [];
@@ -229,6 +246,10 @@ const counter = document.querySelector(".catalog-count");
 const pluralRules = new Intl.PluralRules("ru");
 const productNoun = { one: "товар", few: "товара", many: "товаров", other: "товара" };
 
+function updateCatalogCount(count) {
+  counter.textContent = `${count} ${productNoun[pluralRules.select(count)]}`;
+}
+
 for (const filter of filters) {
   filter.addEventListener("click", () => {
     const key = filter.dataset.filter;
@@ -240,9 +261,10 @@ for (const filter of filters) {
     for (const option of filters) {
       option.setAttribute("aria-pressed", String(option === filter));
     }
-    counter.textContent = `${visible} ${productNoun[pluralRules.select(visible)]}`;
+    updateCatalogCount(visible);
   });
 }
+updateCatalogCount(catalogCards.length);
 document.querySelector(".catalog-controls").hidden = false;
 
 const kitRecommendations = {
@@ -285,6 +307,29 @@ function installKitLinks() {
   }
 }
 
+function showStorePage(page) {
+  document.querySelector(".skip").href = `#${page.id}`;
+  for (const link of document.querySelectorAll('.navigation a, .footer a[href="#catalog"]')) {
+    link.href = `./${link.hash}`;
+  }
+  document.getElementById("main").hidden = true;
+  page.hidden = false;
+}
+
+function showProduct(product) {
+  document.title = `${product.name} · Аксессуары Атома`;
+  document.getElementById("product-title").textContent = product.name;
+  document.getElementById("product-description").textContent = product.description;
+  document.getElementById("product-price").textContent = product.price;
+  const image = document.getElementById("product-image");
+  image.width = product.imageWidth;
+  image.height = product.imageHeight;
+  image.src = product.image;
+  image.alt = product.name;
+  setPhotoCrop(image.parentElement, product.crop);
+  showStorePage(document.getElementById("product-page"));
+}
+
 function showKit(slug, url) {
   const kit = document.getElementById("kit");
   const base = productInfo.get(slug);
@@ -299,7 +344,11 @@ function showKit(slug, url) {
   const status = document.getElementById("kit-share-status");
   const numberFormat = new Intl.NumberFormat("ru-RU");
 
-  document.getElementById("kit-base-image").src = base.image;
+  const baseImage = document.getElementById("kit-base-image");
+  baseImage.width = base.imageWidth;
+  baseImage.height = base.imageHeight;
+  baseImage.src = base.image;
+  setPhotoCrop(baseImage.parentElement, base.crop);
   document.getElementById("kit-base-title").textContent = base.name;
   document.getElementById("kit-base-price").textContent = base.price;
   document.getElementById("kit-skip").href = base.href;
@@ -339,7 +388,11 @@ function showKit(slug, url) {
     title.textContent = product.name;
     title.id = `kit-offer-${id}`;
     checkbox.setAttribute("aria-labelledby", title.id);
-    offer.querySelector("img").src = product.image;
+    const image = offer.querySelector("img");
+    image.width = product.imageWidth;
+    image.height = product.imageHeight;
+    image.src = product.image;
+    setPhotoCrop(image.parentElement, product.crop);
     offer.querySelector(".kit-reason").textContent = kitReasons[id];
     offer.querySelector(".kit-price").textContent = product.price;
     checkbox.checked = selected.has(id);
@@ -378,15 +431,12 @@ function showKit(slug, url) {
 
   renderSummary();
   document.title = `Дополните комплект · ${base.name} · Атом`;
-  document.querySelector(".skip").href = "#kit";
-  for (const link of document.querySelectorAll('.navigation a, .footer a[href="#catalog"]')) {
-    link.href = `./${link.hash}`;
-  }
-  document.getElementById("main").hidden = true;
-  kit.hidden = false;
+  showStorePage(kit);
 }
 
 const pageUrl = new URL(location.href);
 const kitProduct = pageUrl.searchParams.get("kit");
-if (productInfo.has(kitProduct) && Object.hasOwn(kitRecommendations, kitProduct)) showKit(kitProduct, pageUrl);
+const detailProduct = productInfo.get(pageUrl.searchParams.get("product"));
+if (detailProduct?.description) showProduct(detailProduct);
+else if (productInfo.has(kitProduct) && Object.hasOwn(kitRecommendations, kitProduct)) showKit(kitProduct, pageUrl);
 else installKitLinks();
